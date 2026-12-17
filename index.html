@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juan Carlos Marçal da Silva</title>
+  <meta name="description" content="Computer Science student in Rio de Janeiro. I build web applications with Java, Spring Boot and JavaScript. Play a board game on this page.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip the game</a>
+
+  <header class="hero">
+    <div class="intro">
+      <h1>Juan Carlos Marçal da Silva</h1>
+      <p class="lead">I build web applications with Java, Spring Boot and JavaScript. I also like board games, so I put one here for you to play.</p>
+      <p>I study Computer Science and work as a Software Development Intern at Rio de Janeiro City Hall, in Brazil.</p>
+      <ul class="links">
+        <li><a href="mailto:marcaljuan90@gmail.com">Email me</a></li>
+        <li><a href="https://github.com/JuanMarcal-boop">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/juanmarcal/">LinkedIn</a></li>
+      </ul>
+    </div>
+
+    <section class="game" aria-labelledby="game-title">
+      <div class="game-top">
+        <h2 id="game-title">Four in a row</h2>
+        <fieldset class="mode">
+          <legend>Play against</legend>
+          <label><input type="radio" name="mode" value="computer" checked> Computer</label>
+          <label><input type="radio" name="mode" value="friend"> A friend</label>
+        </fieldset>
+      </div>
+
+      <!-- game.js creates the seven column buttons inside this element -->
+      <div class="board" id="board" role="group" aria-label="Game board, 7 columns and 6 rows"></div>
+      <noscript><p>This game needs JavaScript. The rest of the page works without it.</p></noscript>
+
+      <div class="game-bottom">
+        <p class="status" id="status" role="status"></p>
+        <button type="button" class="new-game" id="new-game">New game</button>
+      </div>
+      <p class="score" id="score"></p>
+    </section>
+  </header>
+
+  <main>
+    <section id="work" class="block">
+      <h2>What I do at City Hall</h2>
+      <div class="text">
+        <p>I am the only person dedicated to IT in the public budget area. I talk to the people who need a tool, build it, and change it to fit how they work.</p>
+        <ul>
+          <li>I develop two web applications with Java, Spring Boot, SQL and Docker, with interfaces in HTML, CSS and JavaScript. One is a portal that directs residents to public services.</li>
+          <li>I created a Java tool that generates a budget spreadsheet covering more than 1,000 schools. People used to fill it in by hand.</li>
+          <li>I use Claude Code to develop. I define what it builds, review the code and correct it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Projects</h2>
+      <ul class="projects">
+        <li>
+          <h3><a href="https://github.com/JuanMarcal-boop/viacep-search">ViaCEP Search</a></h3>
+          <p>Type a Brazilian postal code and get the address from a public API. It checks the input, handles network errors and saves the results as JSON.</p>
+          <p class="tech">Java 17, HttpClient, Gson</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/JuanMarcal-boop/Credit-Card-Simulator">Credit Card Simulator</a></h3>
+          <p>Set a card limit and register purchases. The program tracks the balance and declines a purchase that goes over it.</p>
+          <p class="tech">Java, object-oriented design</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/JuanMarcal-boop/PrimeFlix">PrimeFlix</a></h3>
+          <p>A course project that gets data about a TV series from the OMDb API and turns the JSON into a Java object.</p>
+          <p class="tech">Java, Spring Boot, Jackson</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/JuanMarcal-boop/fyfor-audio-poo">FyFor Audio</a></h3>
+          <p>A course project that simulates playing and liking songs and podcasts, to practice inheritance, interfaces and polymorphism.</p>
+          <p class="tech">Java, object-oriented design</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/JuanMarcal-boop/java-bank-account-cli">Java Bank Account</a></h3>
+          <p>A console program for checking a balance, depositing and transferring money, built to practice Java basics.</p>
+          <p class="tech">Java</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>How the game works</h2>
+      <div class="text">
+        <p>This site uses HTML, CSS and JavaScript, with no libraries. I made it with Claude Code. On each turn, the computer follows these rules in order:</p>
+        <ol>
+          <li>If it can win now, it wins.</li>
+          <li>If you can win on your next turn, it blocks you.</li>
+          <li>It avoids moves that let you win right above its disc.</li>
+          <li>Otherwise, it plays as close to the center as it can.</li>
+        </ol>
+        <p>It only looks one turn ahead, so you can beat it by making two threats at the same time.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Background</h2>
+      <div class="text">
+        <p>I am studying for a Bachelor's Degree in Computer Science at Universidade Estácio de Sá and expect to graduate in July 2029. In 2026 I completed nine courses at Alura on Java, APIs, Git and AI tools.</p>
+        <p>Before software, I worked in production at Bayer and completed a technical course in Industrial Automation at SENAI. That course was my first contact with programming.</p>
+        <p>I speak Portuguese and English, and I am a beginner in German.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Write to me in English or Portuguese: <a href="mailto:marcaljuan90@gmail.com">marcaljuan90@gmail.com</a></p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>

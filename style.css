@@ -1,0 +1,143 @@
+/* Lato font: SIL Open Font License, see fonts/OFL.txt */
+@font-face { font-family: Lato; font-weight: 400; src: url("fonts/Lato-Reg.ttf"); font-display: swap; }
+@font-face { font-family: Lato; font-weight: 700; src: url("fonts/Lato-Bol.ttf"); font-display: swap; }
+@font-face { font-family: Lato; font-weight: 900; src: url("fonts/Lato-Bla.ttf"); font-display: swap; }
+
+/* Colors: change them here and the whole page follows. */
+:root {
+  color-scheme: light dark;
+  --page: #eef2f8;
+  --text: #171c33;
+  --muted: #525a78;
+  --line: #c6cfe2;
+  --link: #2746c4;
+  --board: #2746c4;
+  --yellow: #f6c21c;
+  --red: #e5483b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #12162a;
+    --text: #e9edf8;
+    --muted: #a7b0cf;
+    --line: #333b5e;
+    --link: #a3b6ff;
+    --board: #3c5bdc;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 Lato, "Segoe UI", sans-serif;
+}
+h1, h2, h3, p, ul, ol, fieldset { margin: 0; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+a { color: var(--link); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--page); padding: 0.5rem 1rem; z-index: 1; }
+
+.hero, main, footer { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+
+/* ---------- Introduction ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  gap: 2.5rem 5rem;
+  align-items: center;
+  padding-block: 3.5rem 5rem;
+}
+h1 { font-size: clamp(2.5rem, 5.2vw, 4rem); font-weight: 900; letter-spacing: -0.025em; line-height: 1; }
+.intro { display: grid; gap: 1.25rem; }
+.intro p { max-width: 34rem; }
+.lead { font-size: 1.3125rem; line-height: 1.45; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; padding: 0; list-style: none; font-weight: 700; }
+.links a { display: inline-block; padding-block: 0.5rem; }
+
+/* ---------- Game ---------- */
+.game-top, .game-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; }
+.game-top { margin-bottom: 0.75rem; }
+.game h2 { font-size: 1.3125rem; font-weight: 900; }
+.mode { display: flex; gap: 1rem; border: 0; padding: 0; }
+.mode legend { float: left; margin-right: 1rem; padding: 0; color: var(--muted); }
+.mode label { cursor: pointer; }
+.mode input { accent-color: var(--board); width: 1.1em; height: 1.1em; margin: 0 0.25rem 0 0; vertical-align: -0.15em; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 2%;
+  background: var(--board);
+  border-radius: 1.25rem;
+}
+.column {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.4rem 0.3rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.column[aria-disabled="true"] { cursor: default; }
+.column:focus-visible { outline-color: #fff; outline-offset: -3px; border-radius: 0.75rem; }
+.cell { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--page); }
+.disc { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; }
+
+/* Each player has a color and a mark, so nobody depends on color alone. */
+.yellow { background: var(--yellow); }
+.red { background: var(--red); }
+.yellow::after, .red::after { content: ""; border-radius: 50%; }
+.yellow::after { width: 58%; height: 58%; border: 3px solid #a87c00; }
+.red::after { width: 26%; height: 26%; background: #7d1710; }
+.win { outline: 4px solid #fff; outline-offset: -4px; }
+
+/* The free hole where the disc would land */
+@media (hover: hover) {
+  .column:not([aria-disabled="true"]):hover .next { box-shadow: inset 0 0 0 5px var(--yellow); }
+  .red-turn .column:not([aria-disabled="true"]):hover .next { box-shadow: inset 0 0 0 5px var(--red); }
+}
+.drop { animation: drop 0.42s cubic-bezier(0.5, 0, 0.85, 0.6); }
+@keyframes drop { from { transform: translateY(calc(var(--fall) * -115%)); } }
+
+.game-bottom { flex-wrap: nowrap; margin-top: 0.75rem; min-height: 3.5rem; }
+.status { font-weight: 700; line-height: 1.35; }
+.new-game {
+  flex: none; font: inherit; font-weight: 700; color: var(--page); background: var(--text);
+  border: 0; border-radius: 0.6rem; padding: 0.55rem 1.1rem; cursor: pointer;
+}
+.new-game:hover { background: var(--link); }
+.score { color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.6em; }
+
+/* ---------- Text sections ---------- */
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  padding-block: 3rem;
+  border-top: 1px solid var(--line);
+}
+.block h2 { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.015em; }
+.text { display: grid; gap: 1rem; max-width: 40rem; }
+.text ul, .text ol { display: grid; gap: 0.6rem; padding-left: 1.3rem; }
+.text li::marker { color: var(--link); font-weight: 700; }
+.projects { display: grid; gap: 2rem; padding: 0; list-style: none; max-width: 40rem; }
+.projects h3 { font-size: 1.1875rem; font-weight: 700; margin-bottom: 0.35rem; }
+.tech { color: var(--muted); font-size: 0.9375rem; margin-top: 0.2rem; }
+
+footer { padding-block: 2.5rem 4rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 56rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 2rem 3rem; }
+  .game { width: 100%; max-width: 30rem; }
+  .block { grid-template-columns: minmax(0, 1fr); padding-block: 2.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop { animation: none; }
+}
